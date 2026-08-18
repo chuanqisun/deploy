@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import readline from 'node:readline/promises';
+import { exec } from 'node:child_process';
 
 const defaultFolder = path.basename(process.cwd());
 
@@ -81,3 +82,13 @@ console.log('✔ Created/Updated .github/workflows/deploy.yml');
 // 3. Create/update ./vite.config.ts
 await fs.writeFile('vite.config.ts', viteConfigContent);
 console.log(`✔ Created/Updated vite.config.ts (base: "/${folderName}/")`);
+
+// 4. Open GitHub Pages settings in the default browser
+const url = `https://github.com/chuanqisun/${folderName}/settings/pages`;
+const startCommand = 
+  process.platform === 'darwin' ? `open "${url}"` :
+  process.platform === 'win32'  ? `start "" "${url}"` :
+  `xdg-open "${url}"`;
+
+exec(startCommand);
+console.log(`✔ Opened ${url}`);
