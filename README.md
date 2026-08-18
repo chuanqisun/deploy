@@ -3,5 +3,5 @@
 Deploy a vite project to GitHub Pages
 
 ```sh
-node --input-type=module -e "$(curl -fsSL 'https://esm.sh/gh/chuanqisun/publisher/publish-vite.js?raw')"
+node --input-type=module -e "$(curl -fsSL 'https://esm.sh/gh/chuanqisun/deploy/from-vite.js?raw')"
 ```
