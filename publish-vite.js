@@ -3,7 +3,7 @@ import path from "node:path";
 import readline from "node:readline/promises";
 import { exec } from "node:child_process";
 
-const BASE_URL = "https://esm.sh/gh/chuanqisun/publisher";
+const BASE_URL = "https://esm.sh/gh/chuanqisun/deploy";
 const defaultFolder = path.basename(process.cwd());
 
 // 1. Prompt user with editable prefilled folder name
